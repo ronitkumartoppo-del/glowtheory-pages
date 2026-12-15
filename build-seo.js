@@ -6,7 +6,7 @@ const dataJs=fs.readFileSync('shop-data.js','utf8'),seoJs=fs.readFileSync('shop-
 global.window={};eval(dataJs);eval(seoJs);const D=window.GLOW;
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const img=id=>{const p=(D.photos||{})[id];return p?`https://images.unsplash.com/${p[0]}?w=1200&h=630&fit=crop&q=80`:'https://images.unsplash.com/photo-1578747763484-51b21a33e4fa?w=1200&h=630&fit=crop&q=80'};
-const amz=a=>`https://www.amazon.com/dp/${a}?tag=glowtheoryig-20`;
+const amz=a=>`https://www.amazon.com/dp/${a}?tag=glowtheory0f2-20`;
 function render(page){
   const html=tpl.replace(/<script src="\/glowtheory-pages\/shop-data\.js[^"]*"><\/script>/,`<script>${dataJs}</script>`).replace(/<script src="\/glowtheory-pages\/shop-seo\.js[^"]*"><\/script>/,`<script>${seoJs}</script>`).replace('<script>',`<script>window.ResizeObserver=class{observe(){}disconnect(){}};window.scrollTo=()=>{};${page!==null?`window.GLOW_PAGE=${JSON.stringify(page)};`:''}</script><script>`);
   const dom=new JSDOM(html,{runScripts:'dangerously',url:SITE+(page?page+'/':'shop.html')});
