@@ -228,6 +228,16 @@ td{background:color-mix(in srgb,var(--t) 55%,#fff)}
 h2.group{font-size:22px;margin:38px 0 12px}
 .posts{padding:20px 0 30px}
 .posts h2.group{margin:0 0 12px}
+.srch{margin:0 0 22px}
+.srch input{width:100%;box-sizing:border-box;font:16px/1.3 Manrope,sans-serif;color:var(--ink);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%236B6259' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='m13 13 4 4'/%3E%3C/svg%3E") no-repeat 16px 50%;border:1px solid var(--line);border-radius:999px;padding:14px 16px 14px 44px;-webkit-appearance:none;appearance:none}
+.srch input:focus{outline:2px solid var(--ink);outline-offset:1px}
+.qr{margin-top:8px;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.qr:empty{display:none}
+.qr a{display:block;padding:11px 16px;text-decoration:none;color:var(--ink);border-top:1px solid var(--line)}
+.qr a:first-child{border-top:0}
+.qr a b{display:block;font:600 15px/1.3 Manrope,sans-serif}
+.qr a span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.qr p{margin:0;padding:12px 16px;font-size:14px;color:var(--muted)}
 /* collection */
 .stepcard{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px;margin-bottom:14px}
 .stepcard .num{width:72px;height:72px;border-radius:18px;display:grid;place-items:center;font:700 26px Fraunces,serif;color:#fff}
@@ -404,11 +414,20 @@ const viewCol=key=>{const k=D.collections[key];const first=D.cats[k.cats[0]];
 
 const viewHome=()=>{const c={shape:'dropper',a:'#1A1714',t:'#F1ECE4',h:'#D8CCBB'};
  const mix=['lip-masks','ice-rollers','snail-mucin'].map((id,i)=>art(D.cats[id],i));
- return `<section class="posts" id="posts"><div class="wrap"><h2 class="group">From recent posts</h2><div class="grid">${Object.entries(D.collections).map(([k,v])=>{const c=D.cats[v.cats[0]];return `<a class="cc" href="${url(k)}">${colPic(v)}<div class="tx"><b>${esc(v.title)}</b><span>${esc(v.kick)}</span><em style="color:${c.a}">See the picks →</em></div></a>`}).join('')}</div></div></section>
+ return `<section class="posts" id="posts"><div class="wrap"><div class="srch" role="search"><input id="gtq" type="search" placeholder="Search products or posts, e.g. ice roller" autocomplete="off" enterkeyhint="search" aria-label="Search products and posts" aria-controls="gtqr"><div id="gtqr" class="qr" aria-live="polite"></div></div><h2 class="group">From recent posts</h2><div class="grid">${Object.entries(D.collections).map(([k,v])=>{const c=D.cats[v.cats[0]];return `<a class="cc" href="${url(k)}">${colPic(v)}<div class="tx"><b>${esc(v.title)}</b><span>${esc(v.kick)}</span><em style="color:${c.a}">See the picks →</em></div></a>`}).join('')}</div></div></section>
  <section class="hero"><div class="wrap"><div><p class="kick">Skincare &amp; self-care, simplified</p><h1>Find the right one, not just a good one</h1><p class="sub">Every category compared side by side, with what real buyers love and what they don't.</p><div class="how"><div><b>Real feedback</b>Summarised from what buyers actually say.</div><div><b>Honest trade-offs</b>Every pick shows its downsides.</div><div><b>Picked for you</b>"Choose it if" tells you who it suits.</div></div></div>${fan([[D.cats['ice-rollers'],0],[D.cats['snail-mucin'],0],[D.cats['lip-masks'],0]])}</div></section>
  <main><div class="wrap">${disclosure}
  ${D.groups.map(g=>`<h2 class="group">${esc(g.name)}</h2><div class="grid">${g.ids.map(catCard).join('')}</div>`).join('')}${gumBlock('*')}</div></main>`};
 
+/* type-ahead search over post titles, categories and product names (no external service) */
+let IDX=null;const norm=x=>String(x).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9%+ ]+/g,' ').replace(/\s+/g,' ').trim();
+const buildIdx=()=>{IDX=[];for(const [k,v] of Object.entries(D.collections))IDX.push({t:v.title,s:'Post · '+v.kick.replace(/^From the /,''),u:url(k),n:norm(v.title),k:norm(v.title+' '+v.cats.map(id=>D.cats[id].name).join(' ')),w:3});
+ for(const [id,c] of Object.entries(D.cats)){IDX.push({t:c.name,s:'Compare '+c.items.length+' picks',u:url(id),n:norm(c.name),k:norm(c.name+' '+c.title),w:2});c.items.forEach(p=>IDX.push({t:p.b+' '+p.n,s:c.name,u:url(id)+'#'+id+'--'+p.a,n:norm(p.b+' '+p.n),k:norm(p.b+' '+p.n+' '+c.name),w:1}))}};
+const runSearch=q=>{const box=document.getElementById('gtqr');if(!box)return;const nq=norm(q);if(!nq){box.innerHTML='';return}if(!IDX)buildIdx();const ws=nq.split(' ');
+ const hits=IDX.filter(x=>ws.every(w=>x.k.includes(w))).map(x=>({x,sc:(x.n.startsWith(nq)?40:0)+(x.n.includes(nq)?20:0)+ws.filter(w=>(' '+x.n).includes(' '+w)).length*5+x.w})).sort((a,b)=>b.sc-a.sc).slice(0,8);
+ box.innerHTML=hits.length?hits.map(({x})=>`<a href="${esc(x.u)}"><b>${esc(x.t)}</b><span>${esc(x.s)}</span></a>`).join(''):`<p>Nothing matches "${esc(q.trim())}" yet. Try a product type like gua sha or lip mask.</p>`};
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='gtq')runSearch(e.target.value)});
+document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='gtq'&&e.key==='Escape'){e.target.value='';runSearch('')}});
 const app=document.getElementById('app');let ro=null;
 const drawMaps=()=>{if(ro)ro.disconnect();ro=new ResizeObserver(es=>{for(const e of es){const f=e.target,c=D.cats[f.dataset.map],W=f.clientWidth,H=f.clientHeight;const s=f.querySelector('svg');s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=mapSvg(c,W,H)}});document.querySelectorAll('[data-map]').forEach(f=>ro.observe(f))};
 let last=null;
