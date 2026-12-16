@@ -215,6 +215,12 @@ td{background:color-mix(in srgb,var(--t) 55%,#fff)}
 .cc{text-decoration:none;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#fff;display:flex;flex-direction:column}
 .cc .pic{height:130px;display:flex;align-items:flex-end;justify-content:center;gap:4px;padding:12px 10px 0}
 .cc .pic svg{height:108px;width:auto;filter:drop-shadow(0 8px 8px rgba(26,23,20,.14))}
+.cc .pic{position:relative}
+.cc .pic.tiles{height:150px;padding:0;gap:3px;align-items:stretch;background:#fff}
+.cc .pic.tiles>span{flex:1;background-size:cover;background-position:center}
+.cc .pic.tiles>span.art{display:flex;align-items:center;justify-content:center}
+.cc .pic.tiles>span.art svg{height:92px}
+.cc .pic .ai{position:absolute;right:8px;bottom:8px;font:600 10px/1 Manrope,sans-serif;letter-spacing:.02em;color:#fff;background:rgba(26,23,20,.55);padding:4px 7px;border-radius:999px}
 .cc .tx{padding:14px 16px 16px}
 .cc b{display:block;font:600 19px/1.2 Fraunces,serif}
 .cc span{display:block;font-size:14px;color:var(--muted);margin-top:4px}
@@ -282,8 +288,8 @@ footer{border-top:1px solid var(--line);padding:26px 0 44px;font-size:13px;color
 <!-- /gt-optin -->
 <footer><div class="wrap">As an Amazon Associate I earn from qualifying purchases. Buyer feedback is summarised in our own words; prices and availability change, so check Amazon before you buy. Follow <a href="https://www.instagram.com/theglowtheory.edit/">@theglowtheory.edit</a>.</div></footer>
 <script>window.GLOW_PAGE="face-sunscreen"</script>
-<script src="/glowtheory-pages/shop-data.js?v=20261122h"></script>
-<script src="/glowtheory-pages/shop-seo.js?v=20261122h"></script>
+<script src="/glowtheory-pages/shop-data.js?v=20261216a"></script>
+<script src="/glowtheory-pages/shop-seo.js?v=20261216a"></script>
 <script>
 {
 const D=window.GLOW,TAG='glowtheory0f2-20';
@@ -341,15 +347,20 @@ const gumroad=id=>(D.gumroad||[]).filter(g=>id==='*'||!g.cats||g.cats.includes(i
 const gumBlock=id=>{const g=gumroad(id);if(!g.length)return '';return `<section class="block"><h2>From the Glow Theory shop</h2><p class="lead">Printables and planners made by The Glow Theory — to keep the routine going.</p><div class="slider">${g.map(x=>`<div class="gp">${x.img?`<a href="${esc(x.url)}" target="_blank" rel="noopener"><img src="${esc(x.img)}" alt="${esc(x.name)} cover" loading="lazy"></a>`:''}<small>${x.tag?esc(x.tag)+' · ':''}Printable · instant download</small><b>${esc(x.name)}</b><span>${esc(x.sub||x.blurb||'')}</span><i>${x.was?`<s>${esc(x.was)}</s> `:''}${esc(x.price||'')}</i>${x.pv&&x.pv.length?`<button class="peek" type="button" data-peek="${esc(x.url)}">Peek inside · ${x.pv.length>1?x.pv.length+' previews':'all pages'}</button>`:''}<a class="go" href="${esc(x.url)}" target="_blank" rel="noopener">View on Gumroad →</a></div>`).join('')}</div></section>`};
 const peek=u=>{const x=(D.gumroad||[]).find(g=>g.url===u);if(!x)return;let k=0;x.pv.forEach(u=>{const i=new Image();i.src=u});const m=document.createElement('div');m.className='lbx';m.setAttribute('role','dialog');m.setAttribute('aria-label',x.name+' preview');const draw=()=>{m.innerHTML=`<div class="lbi"><img src="${esc(x.pv[k])}" alt="${esc(x.name)} preview ${k+1}"><div class="lbb"><button type="button" data-n="-1" aria-label="Previous page">‹</button><span>${k+1} / ${x.pv.length}</span><button type="button" data-n="1" aria-label="Next page">›</button></div><a class="go" href="${esc(x.url)}" target="_blank" rel="noopener">Get the full ${esc(x.name)} · ${esc(x.price||'')}</a></div><button class="lbx-x" type="button" aria-label="Close preview">×</button>`};draw();m.addEventListener('click',e=>{const n=e.target.closest('[data-n]');if(n){k=(k+ +n.dataset.n+x.pv.length)%x.pv.length;draw();return}if(e.target===m||e.target.closest('.lbx-x'))m.remove()});document.addEventListener('keydown',function f(e){if(!document.body.contains(m)){document.removeEventListener('keydown',f);return}if(e.key==='Escape')m.remove();if(e.key==='ArrowRight'||e.key==='ArrowLeft'){k=(k+(e.key==='ArrowRight'?1:-1)+x.pv.length)%x.pv.length;draw()}});document.body.appendChild(m)};
 document.addEventListener('click',e=>{const p=e.target.closest('[data-peek]');if(p){e.preventDefault();peek(p.dataset.peek)}});
-const catCard=id=>{const c=D.cats[id];return `<a class="cc" href="${url(id)}" style="${vars(c)}">${PH[id]?`<div class="pic photo" role="img" aria-label="${esc(PH[id][3])}" style="background-image:url('${pimg(id,500)}')"></div>`:`<div class="pic" style="background:${c.t}">${monos([[c,0],[c,1],[c,2]])}</div>`}<div class="tx"><b>${esc(c.name)}</b><span>${esc(c.title)}</span><em style="color:${c.a}">Compare ${c.items.length} picks →</em></div></a>`};
+const catCard=id=>{const c=D.cats[id];return `<a class="cc" href="${url(id)}" style="${vars(c)}">${PH[id]?`<div class="pic photo" role="img" aria-label="${esc(PH[id][3])}" style="background-image:url('${pimg(id,500)}')"></div>`:`<div class="pic" role="img" aria-label="${esc(c.name)} illustration" style="background:${c.t}">${[1,0,2].map(i=>art(c,i)).join('')}</div>`}<div class="tx"><b>${esc(c.name)}</b><span>${esc(c.title)}</span><em style="color:${c.a}">Compare ${c.items.length} picks →</em></div></a>`};
 const ini=b=>b.replace(/[^A-Za-z0-9 ]/g,'').trim().charAt(0).toUpperCase()||'•';
 const label=(c,i)=>{const p=c.items[i];return `<div class="lb" style="${pv(c,i)}"><span class="mono">${esc(ini(p.b))}</span><span class="lb-b">${esc(p.b)}</span><span class="lb-n">${esc(p.n)}</span><span class="lb-f">${esc(p.fmt)}</span><span class="lb-tag">${esc(p.best)}</span></div>`};
 const fan=list=>`<div class="fanbox"><div class="fan">${list.map(([c,i])=>label(c,i)).join('')}</div></div>`;
 const monos=list=>`<div class="monos">${list.map(([c,i])=>`<i style="background:${pal(c,i).a}">${esc(ini(c.items[i].b))}</i>`).join('')}</div>`;
 const PH=D.photos||{};const pimg=(id,w)=>'https://images.unsplash.com/'+PH[id][0]+'?auto=format&fit=crop&w='+w+'&q=75';
+const PV=D.previews||{};const prv=n=>BASE+'assets/previews/'+n+'.jpg';
+const tile=t=>t[0]==='@'?{u:prv(t.slice(1)),ai:1}:PV[t]?{u:prv(PV[t]),ai:1}:PH[t]?{u:pimg(t,300)}:{art:D.cats[t]};
+const colPic=v=>{const lab=esc(v.alt||v.cats.map(id=>D.cats[id].name).join(', '));if(v.img)return `<div class="pic photo" role="img" aria-label="${lab}" style="background-image:url('${prv(v.img)}')"><small class="ai">AI image</small></div>`;
+ const ts=(v.tiles||v.cats).slice(0,3).map(tile);return `<div class="pic tiles" role="img" aria-label="${lab}">${ts.map(x=>x.art?`<span class="art" style="background:${x.art.t}">${art(x.art,0)}</span>`:`<span style="background-image:url('${x.u}')"></span>`).join('')}${ts.some(x=>x.ai)?'<small class="ai">AI images</small>':''}</div>`};
+const visualCol=k=>k.img?`<figure class="ph"><img src="${prv(k.img)}" alt="${esc(k.alt||k.title)}" loading="eager"><figcaption>Image made with AI for our Instagram post, not the exact products</figcaption></figure>`:'';
 const visual=(c,id)=>PH[id]?`<figure class="ph"><img src="${pimg(id,900)}" alt="${esc(PH[id][3])}" loading="eager"><figcaption>Illustrative photo, not the exact product · <a href="https://unsplash.com/photos/${PH[id][2]}" target="_blank" rel="noopener">@${esc(PH[id][1])} on Unsplash</a></figcaption></figure>`:(c.items?fan([[c,1],[c,2],[c,0]]):'');
 const BASE="/glowtheory-pages/";const url=k=>BASE+k+"/";
-const hero=(c,kick,title,sub,extra,id)=>`<section class="hero"><div class="wrap"><div><p class="kick">${esc(kick)}</p><h1>${esc(title)}</h1><p class="sub">${esc(sub)}</p>${extra||''}</div>${visual(c,id)}</div></section>`;
+const hero=(c,kick,title,sub,extra,id,vis)=>`<section class="hero"><div class="wrap"><div><p class="kick">${esc(kick)}</p><h1>${esc(title)}</h1><p class="sub">${esc(sub)}</p>${extra||''}</div>${vis||visual(c,id)}</div></section>`;
 
 const viewCat=id=>{const c=D.cats[id],g=groupOf(id);
  const q=quick(c);
@@ -384,7 +395,7 @@ const viewCat=id=>{const c=D.cats[id],g=groupOf(id);
 
 const seoBlock=id=>{const z=(D.seo||{})[id];if(!z)return '';return `<section class="block guide" id="${id}--guide"><p class="kick" style="margin:0 0 6px">The quick guide · updated November 2026</p><h2>${esc(z.h)}</h2><p class="ans">${esc(z.a)}</p>${z.s.map(([h,t])=>`<h3>${esc(h)}</h3><p>${esc(t)}</p>`).join('')}<h2 style="margin-top:28px">FAQ</h2><div class="faq">${z.f.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div><p class="byline">Written by The Glow Theory editors from product details and buyer feedback. We haven't personally tested every product; this isn't medical advice, so talk to a dermatologist about skin concerns.</p></section>`};
 const viewCol=key=>{const k=D.collections[key];const first=D.cats[k.cats[0]];
- return `<div style="${vars(first)}">${hero(first,k.kick,k.title,k.sub,'',k.cats[0])}<main><div class="wrap">${disclosure}
+ return `<div style="${vars(first)}">${hero(first,k.kick,k.title,k.sub,'',k.cats[0],visualCol(k))}<main><div class="wrap">${disclosure}
  ${(D.seoCol||{})[key]?`<section class="block guide"><p class="ans">${esc(D.seoCol[key].a)}</p></section>`:''}<section class="block"><h2>The picks</h2><p class="lead">Our top choice in each step. Tap "Compare" to see every option.</p>
  ${k.cats.map((id,i)=>{const c=D.cats[id],p=c.items[0];return `<div class="stepcard" style="${pv(c,0)}"><div class="num" style="background:var(--a)">${i+1}</div><div><p class="kick">${esc(c.name)}</p><h3>${esc(p.n)}</h3><p class="angle" style="font:italic 17px/1.4 Fraunces,serif;margin:6px 0 8px">${esc(p.angle)}</p><p style="margin:0;color:#6B6259;font-size:14px">Buyers love: ${esc(p.love.slice(0,2).join('; ').toLowerCase())}.</p><div class="actions">${buy(p)}<a class="btn ghost" href="${url(id)}">Compare ${c.items.length} options</a></div></div></div>`}).join('')}
  </section>${(()=>{const z=(D.seoCol||{})[key];if(!z||!z.s)return '';return `<section class="block guide"><p class="kick" style="margin:0 0 6px">The guide · updated November 2026</p>${z.s.map(([h,t])=>`<h3>${esc(h)}</h3><p>${esc(t)}</p>`).join('')}<h2 style="margin-top:28px">FAQ</h2><div class="faq">${(z.f||[]).map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div><p class="byline">Written by The Glow Theory editors. General guidance, not medical advice.</p></section>`})()}${gumBlock(k.cats[0])}</div></main></div>`};
@@ -392,7 +403,7 @@ const viewCol=key=>{const k=D.collections[key];const first=D.cats[k.cats[0]];
 const viewHome=()=>{const c={shape:'dropper',a:'#1A1714',t:'#F1ECE4',h:'#D8CCBB'};
  const mix=['lip-masks','ice-rollers','snail-mucin'].map((id,i)=>art(D.cats[id],i));
  return `<section class="hero"><div class="wrap"><div><p class="kick">Skincare &amp; self-care, simplified</p><h1>Find the right one, not just a good one</h1><p class="sub">Every category compared side by side, with what real buyers love and what they don't.</p><div class="how"><div><b>Real feedback</b>Summarised from what buyers actually say.</div><div><b>Honest trade-offs</b>Every pick shows its downsides.</div><div><b>Picked for you</b>"Choose it if" tells you who it suits.</div></div></div>${fan([[D.cats['ice-rollers'],0],[D.cats['snail-mucin'],0],[D.cats['lip-masks'],0]])}</div></section>
- <main><div class="wrap">${disclosure}<h2 class="group">From recent posts</h2><div class="grid">${Object.entries(D.collections).map(([k,v])=>{const c=D.cats[v.cats[0]];return `<a class="cc" href="${url(k)}"><div class="pic" style="background:${c.t}">${monos(v.cats.slice(0,4).map(id=>[D.cats[id],0]))}</div><div class="tx"><b>${esc(v.title)}</b><span>${esc(v.kick)}</span><em style="color:${c.a}">See the picks →</em></div></a>`}).join('')}</div>
+ <main><div class="wrap">${disclosure}<h2 class="group">From recent posts</h2><div class="grid">${Object.entries(D.collections).map(([k,v])=>{const c=D.cats[v.cats[0]];return `<a class="cc" href="${url(k)}">${colPic(v)}<div class="tx"><b>${esc(v.title)}</b><span>${esc(v.kick)}</span><em style="color:${c.a}">See the picks →</em></div></a>`}).join('')}</div>
  ${D.groups.map(g=>`<h2 class="group">${esc(g.name)}</h2><div class="grid">${g.ids.map(catCard).join('')}</div>`).join('')}${gumBlock('*')}</div></main>`};
 
 const app=document.getElementById('app');let ro=null;

@@ -525,8 +525,10 @@ cats: {
  ]}
 },
 collections: {
+ "old-secrets-new-glow": {title:"Old secrets, new glow", kick:"From the carousel · 15 Dec", sub:"Four old beauty habits and the modern tools that replaced them.", img:"post-old-secrets", alt:"A gold hand mirror, jade gua sha, rose quartz roller and silk scrunchie on a vanity", cats:["ice-rollers","gua-sha","silk-pillowcases","lip-masks"]},
+ "calm-morning-routine": {title:"3 picks for a calmer morning", kick:"From the carousel · 15 Dec", sub:"A cool roller, a dewy essence and a lip mask. Three small steps, one calm morning.", img:"post-calm-morning", alt:"An ice roller, snail essence and pink lip mask on a sunny vanity", cats:["ice-rollers","snail-mucin","lip-masks"]},
  "gifts-she-will-use": {title:"3 skincare gifts she'll actually use", kick:"From the Reel · 23 Nov", sub:"Skip the random gift set. These get used every single day.", cats:["lip-masks","silk-pillowcases","ice-rollers"]},
- "gifts-under-50": {title:"Affordable glow gifts", kick:"From the carousel · 25 Nov", sub:"Six gifts that fit a real routine. Prices move fast this week, so check today's price on Amazon.", cats:["lip-masks","silk-pillowcases","ice-rollers","gua-sha","bath-bombs","gift-sets"]},
+ "gifts-under-50": {title:"Affordable glow gifts", kick:"From the carousel · 25 Nov", sub:"Six gifts that fit a real routine. Prices move fast this week, so check today's price on Amazon.", tiles:["@lip-honey","gua-sha","@ice-spoons"], cats:["lip-masks","silk-pillowcases","ice-rollers","gua-sha","bath-bombs","gift-sets"]},
  "vanity-glow-up": {title:"Your vanity, but make it calm", kick:"From the carousel · 27 Nov", sub:"Two upgrades did most of the work. Then sort by routine.", cats:["vanity-organizers","mini-fridges"]},
  "self-care-night": {title:"My Saturday self-care night", kick:"From the Reel · 29 Nov", sub:"Twenty minutes, phone face down. Everything, in order.", cats:["bath-bombs","body-scrubs","lip-masks","silk-pillowcases"]},
  "am-routine": {title:"A 4-step morning routine", kick:"Routine", sub:"Cleanse, treat, protect.", cats:["cleansers","vitamin-c","niacinamide","face-sunscreen"]},
@@ -535,6 +537,8 @@ collections: {
 },
 aliases: {"ice-roller":"ice-rollers","shop-all":""}
 };
+/* Card preview images made with AI for our Instagram posts (assets/previews/). Used before the Unsplash photos on post cards. */
+window.GLOW.previews = {"ice-rollers":"ice-roller","snail-mucin":"snail-essence","lip-masks":"lip-mask","gua-sha":"gua-sha","silk-pillowcases":"silk-pillow"};
 /* Category hero photos: Unsplash licence (free commercial use). Illustrative only, not the exact products. */
 window.GLOW.photos = {
  "gua-sha":["photo-1575248208233-c777219911e2","contentpixie","black-ink-on-white-surface-near-bottle-7K4mlDH6wZo","A gua sha stone beside a serum bottle"],
