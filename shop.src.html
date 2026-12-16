@@ -219,6 +219,8 @@ td{background:color-mix(in srgb,var(--t) 55%,#fff)}
 .cc span{display:block;font-size:14px;color:var(--muted);margin-top:4px}
 .cc em{display:block;font-style:normal;font-weight:800;font-size:13px;margin-top:10px}
 h2.group{font-size:22px;margin:38px 0 12px}
+.posts{padding:20px 0 30px}
+.posts h2.group{margin:0 0 12px}
 /* collection */
 .stepcard{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px;margin-bottom:14px}
 .stepcard .num{width:72px;height:72px;border-radius:18px;display:grid;place-items:center;font:700 26px Fraunces,serif;color:#fff}
@@ -348,8 +350,9 @@ const viewCol=key=>{const k=D.collections[key];const first=D.cats[k.cats[0]];
 
 const viewHome=()=>{const c={shape:'dropper',a:'#1A1714',t:'#F1ECE4',h:'#D8CCBB'};
  const mix=['lip-masks','ice-rollers','snail-mucin'].map((id,i)=>art(D.cats[id],i));
- return `<section class="hero"><div class="wrap"><div><p class="kick">Skincare &amp; self-care, simplified</p><h1>Find the right one, not just a good one</h1><p class="sub">Every category compared side by side, with what real buyers love and what they don't.</p><div class="how"><div><b>Real feedback</b>Summarised from what buyers actually say.</div><div><b>Honest trade-offs</b>Every pick shows its downsides.</div><div><b>Picked for you</b>"Choose it if" tells you who it suits.</div></div></div>${fan([[D.cats['ice-rollers'],0],[D.cats['snail-mucin'],0],[D.cats['lip-masks'],0]])}</div></section>
- <main><div class="wrap">${disclosure}<h2 class="group">From recent posts</h2><div class="grid">${Object.entries(D.collections).map(([k,v])=>{const c=D.cats[v.cats[0]];return `<a class="cc" href="${url(k)}">${colPic(v)}<div class="tx"><b>${esc(v.title)}</b><span>${esc(v.kick)}</span><em style="color:${c.a}">See the picks →</em></div></a>`}).join('')}</div>
+ return `<section class="posts" id="posts"><div class="wrap"><h2 class="group">From recent posts</h2><div class="grid">${Object.entries(D.collections).map(([k,v])=>{const c=D.cats[v.cats[0]];return `<a class="cc" href="${url(k)}">${colPic(v)}<div class="tx"><b>${esc(v.title)}</b><span>${esc(v.kick)}</span><em style="color:${c.a}">See the picks →</em></div></a>`}).join('')}</div></div></section>
+ <section class="hero"><div class="wrap"><div><p class="kick">Skincare &amp; self-care, simplified</p><h1>Find the right one, not just a good one</h1><p class="sub">Every category compared side by side, with what real buyers love and what they don't.</p><div class="how"><div><b>Real feedback</b>Summarised from what buyers actually say.</div><div><b>Honest trade-offs</b>Every pick shows its downsides.</div><div><b>Picked for you</b>"Choose it if" tells you who it suits.</div></div></div>${fan([[D.cats['ice-rollers'],0],[D.cats['snail-mucin'],0],[D.cats['lip-masks'],0]])}</div></section>
+ <main><div class="wrap">${disclosure}
  ${D.groups.map(g=>`<h2 class="group">${esc(g.name)}</h2><div class="grid">${g.ids.map(catCard).join('')}</div>`).join('')}${gumBlock('*')}</div></main>`};
 
 const app=document.getElementById('app');let ro=null;
