@@ -525,6 +525,7 @@ cats: {
  ]}
 },
 collections: {
+ "new-year-resets": {title:"4 small resets for a calmer 2027", kick:"From the carousel · 23 Dec", sub:"A journal, daily SPF, heatless curls and pimple patches. Four easy swaps for January.", img:"post-new-year-resets", ai:false, alt:"A planner page with a January calendar, the 1st circled in red, and a 2027 stamp", cats:["journals","face-sunscreen","heatless-curls","pimple-patches"]},
  "old-secrets-new-glow": {title:"Old secrets, new glow", kick:"From the carousel · 15 Dec", sub:"Four old beauty habits and the modern tools that replaced them.", img:"post-old-secrets", alt:"A gold hand mirror, jade gua sha, rose quartz roller and silk scrunchie on a vanity", cats:["ice-rollers","gua-sha","silk-pillowcases","lip-masks"]},
  "calm-morning-routine": {title:"3 picks for a calmer morning", kick:"From the carousel · 15 Dec", sub:"A cool roller, a dewy essence and a lip mask. Three small steps, one calm morning.", img:"post-calm-morning", alt:"An ice roller, snail essence and pink lip mask on a sunny vanity", cats:["ice-rollers","snail-mucin","lip-masks"]},
  "gifts-she-will-use": {title:"3 skincare gifts she'll actually use", kick:"From the Reel · 23 Nov", sub:"Skip the random gift set. These get used every single day.", cats:["lip-masks","silk-pillowcases","ice-rollers"]},
