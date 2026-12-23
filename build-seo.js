@@ -27,9 +27,9 @@ function page(key,{title,desc,image,ld}){
   if(key)h=h.replace('<script src="/glowtheory-pages/shop-data.js',`<script>window.GLOW_PAGE=${JSON.stringify(key)}</script>\n<script src="/glowtheory-pages/shop-data.js`);
   return h}
 const org={"@type":"Organization","name":"The Glow Theory","url":SITE+"shop.html","sameAs":["https://www.instagram.com/theglowtheory.edit/"]};
-const urls=[];const today='2026-11-26';
+const urls=[];const today='2026-12-23';const tt=t=>(t+' | The Glow Theory').length<=60?t+' | The Glow Theory':t;
 // home
-fs.writeFileSync('shop.html',page(null,{title:'The Glow Theory: Skincare & Self-Care Picks, Honestly Compared',desc:'Skincare and self-care tools compared side by side: ice rollers, gua sha, LED masks, sunscreen, serums and gifts, with what real buyers love and complain about.',image:img('ice-rollers'),ld:{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"The Glow Theory","url":SITE+"shop.html"},org,{"@type":"ItemList","itemListElement":Object.keys(D.cats).map((id,i)=>({"@type":"ListItem","position":i+1,"name":D.cats[id].name,"url":SITE+id+'/'}))}]}}));
+fs.writeFileSync('shop.html',page(null,{title:'The Glow Theory: Skincare and Self-Care Picks Compared',desc:'Skincare and self-care tools compared side by side: ice rollers, gua sha, LED masks, sunscreen, serums and gifts, with what real buyers love and complain about.',image:SITE+'assets/og-image.jpg',ld:{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"The Glow Theory","url":SITE+"shop.html"},org,{"@type":"ItemList","itemListElement":Object.keys(D.cats).map((id,i)=>({"@type":"ListItem","position":i+1,"name":D.cats[id].name,"url":SITE+id+'/'}))}]}}));
 urls.push(SITE+'shop.html');
 for(const [id,c] of Object.entries(D.cats)){const z=D.seo[id];const canon=SITE+id+'/';
  const ld={"@context":"https://schema.org","@graph":[
@@ -37,10 +37,10 @@ for(const [id,c] of Object.entries(D.cats)){const z=D.seo[id];const canon=SITE+i
   {"@type":"Article","headline":z.t,"description":z.d,"image":img(id),"datePublished":"2026-11-02","dateModified":today,"author":org,"publisher":org,"mainEntityOfPage":canon},
   {"@type":"ItemList","name":c.name+" compared","itemListElement":c.items.map((p,i)=>({"@type":"ListItem","position":i+1,"name":p.b+' '+p.n,"url":amz(p.a)}))},
   {"@type":"FAQPage","mainEntity":z.f.map(([q,a])=>({"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}}))}]};
- fs.mkdirSync(id,{recursive:true});fs.writeFileSync(id+'/index.html',page(id,{title:z.t+' | The Glow Theory',desc:z.d,image:img(id),ld}));urls.push(canon)}
+ fs.mkdirSync(id,{recursive:true});fs.writeFileSync(id+'/index.html',page(id,{title:tt(z.t),desc:z.d,image:img(id),ld}));urls.push(canon)}
 for(const [k,v] of Object.entries(D.collections)){const z=D.seoCol[k];const canon=SITE+k+'/';
  const ld={"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Shop","item":SITE+"shop.html"},{"@type":"ListItem","position":2,"name":v.title,"item":canon}]},{"@type":"Article","headline":z.t,"description":z.d,"image":img(v.cats[0]),"dateModified":today,"author":org,"publisher":org,"mainEntityOfPage":canon}].concat(z.f?[{"@type":"FAQPage","mainEntity":z.f.map(([q,a])=>({"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}}))}]:[])};
- fs.mkdirSync(k,{recursive:true});fs.writeFileSync(k+'/index.html',page(k,{title:z.t+' | The Glow Theory',desc:z.d,image:img(v.cats[0]),ld}));urls.push(canon)}
+ fs.mkdirSync(k,{recursive:true});fs.writeFileSync(k+'/index.html',page(k,{title:tt(z.t),desc:z.d,image:img(v.cats[0]),ld}));urls.push(canon)}
 // sitemap: keep existing urls, add ours
 let sm=fs.readFileSync('sitemap.xml','utf8');const have=new Set([...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]));
 const add=urls.filter(u=>!have.has(u)).map(u=>`  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join('\n');
